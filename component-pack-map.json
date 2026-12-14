@@ -1,0 +1,300 @@
+{
+  "components": [
+    {
+      "slug": "signal-toggle",
+      "tag": "relay-toggle",
+      "files": [
+        {
+          "source": "signal-toggle/index.js",
+          "target": "signal-toggle/index.js"
+        },
+        {
+          "source": "signal-toggle/styles.css",
+          "target": "signal-toggle/styles.css"
+        },
+        {
+          "source": "signal-toggle/index.html",
+          "target": "signal-toggle/index.html"
+        },
+        {
+          "source": "signal-toggle/README.md",
+          "target": "signal-toggle/README.md"
+        },
+        {
+          "source": "shared/element.js",
+          "target": "shared/element.js"
+        },
+        {
+          "source": "shared/logic.js",
+          "target": "shared/logic.js"
+        },
+        {
+          "source": "shared/demo.css",
+          "target": "shared/demo.css"
+        },
+        {
+          "source": "LICENSE",
+          "target": "LICENSE"
+        },
+        {
+          "source": "signal-toggle/print.js",
+          "target": "signal-toggle/print.js"
+        },
+        {
+          "source": "shared/printing.js",
+          "target": "shared/printing.js"
+        },
+        {
+          "source": "shared/printing.css",
+          "target": "shared/printing.css"
+        }
+      ]
+    },
+    {
+      "slug": "panel-counter",
+      "tag": "relay-counter",
+      "files": [
+        {
+          "source": "panel-counter/index.js",
+          "target": "panel-counter/index.js"
+        },
+        {
+          "source": "panel-counter/styles.css",
+          "target": "panel-counter/styles.css"
+        },
+        {
+          "source": "panel-counter/index.html",
+          "target": "panel-counter/index.html"
+        },
+        {
+          "source": "panel-counter/README.md",
+          "target": "panel-counter/README.md"
+        },
+        {
+          "source": "shared/element.js",
+          "target": "shared/element.js"
+        },
+        {
+          "source": "shared/logic.js",
+          "target": "shared/logic.js"
+        },
+        {
+          "source": "shared/demo.css",
+          "target": "shared/demo.css"
+        },
+        {
+          "source": "LICENSE",
+          "target": "LICENSE"
+        },
+        {
+          "source": "panel-counter/print.js",
+          "target": "panel-counter/print.js"
+        },
+        {
+          "source": "shared/printing.js",
+          "target": "shared/printing.js"
+        },
+        {
+          "source": "shared/printing.css",
+          "target": "shared/printing.css"
+        }
+      ]
+    },
+    {
+      "slug": "frame-tabs",
+      "tag": "relay-tabs",
+      "files": [
+        {
+          "source": "frame-tabs/index.js",
+          "target": "frame-tabs/index.js"
+        },
+        {
+          "source": "frame-tabs/styles.css",
+          "target": "frame-tabs/styles.css"
+        },
+        {
+          "source": "frame-tabs/index.html",
+          "target": "frame-tabs/index.html"
+        },
+        {
+          "source": "frame-tabs/README.md",
+          "target": "frame-tabs/README.md"
+        },
+        {
+          "source": "shared/element.js",
+          "target": "shared/element.js"
+        },
+        {
+          "source": "shared/logic.js",
+          "target": "shared/logic.js"
+        },
+        {
+          "source": "shared/demo.css",
+          "target": "shared/demo.css"
+        },
+        {
+          "source": "LICENSE",
+          "target": "LICENSE"
+        },
+        {
+          "source": "frame-tabs/print.js",
+          "target": "frame-tabs/print.js"
+        },
+        {
+          "source": "shared/printing.js",
+          "target": "shared/printing.js"
+        },
+        {
+          "source": "shared/printing.css",
+          "target": "shared/printing.css"
+        }
+      ]
+    },
+    {
+      "slug": "panel-peel",
+      "tag": "relay-peel",
+      "files": [
+        {
+          "source": "panel-peel/index.js",
+          "target": "panel-peel/index.js"
+        },
+        {
+          "source": "panel-peel/styles.css",
+          "target": "panel-peel/styles.css"
+        },
+        {
+          "source": "panel-peel/index.html",
+          "target": "panel-peel/index.html"
+        },
+        {
+          "source": "panel-peel/README.md",
+          "target": "panel-peel/README.md"
+        },
+        {
+          "source": "shared/element.js",
+          "target": "shared/element.js"
+        },
+        {
+          "source": "shared/logic.js",
+          "target": "shared/logic.js"
+        },
+        {
+          "source": "shared/demo.css",
+          "target": "shared/demo.css"
+        },
+        {
+          "source": "LICENSE",
+          "target": "LICENSE"
+        },
+        {
+          "source": "panel-peel/plate-peel.js",
+          "target": "panel-peel/plate-peel.js"
+        },
+        {
+          "source": "panel-peel/plate.css",
+          "target": "panel-peel/plate.css"
+        }
+      ]
+    },
+    {
+      "slug": "press-copy",
+      "tag": "relay-copy",
+      "files": [
+        {
+          "source": "press-copy/index.js",
+          "target": "press-copy/index.js"
+        },
+        {
+          "source": "press-copy/styles.css",
+          "target": "press-copy/styles.css"
+        },
+        {
+          "source": "press-copy/index.html",
+          "target": "press-copy/index.html"
+        },
+        {
+          "source": "press-copy/README.md",
+          "target": "press-copy/README.md"
+        },
+        {
+          "source": "shared/element.js",
+          "target": "shared/element.js"
+        },
+        {
+          "source": "shared/logic.js",
+          "target": "shared/logic.js"
+        },
+        {
+          "source": "shared/demo.css",
+          "target": "shared/demo.css"
+        },
+        {
+          "source": "LICENSE",
+          "target": "LICENSE"
+        },
+        {
+          "source": "press-copy/print.js",
+          "target": "press-copy/print.js"
+        },
+        {
+          "source": "shared/printing.js",
+          "target": "shared/printing.js"
+        },
+        {
+          "source": "shared/printing.css",
+          "target": "shared/printing.css"
+        }
+      ]
+    },
+    {
+      "slug": "ink-split",
+      "tag": "relay-split",
+      "files": [
+        {
+          "source": "ink-split/index.js",
+          "target": "ink-split/index.js"
+        },
+        {
+          "source": "ink-split/styles.css",
+          "target": "ink-split/styles.css"
+        },
+        {
+          "source": "ink-split/index.html",
+          "target": "ink-split/index.html"
+        },
+        {
+          "source": "ink-split/README.md",
+          "target": "ink-split/README.md"
+        },
+        {
+          "source": "shared/element.js",
+          "target": "shared/element.js"
+        },
+        {
+          "source": "shared/logic.js",
+          "target": "shared/logic.js"
+        },
+        {
+          "source": "shared/demo.css",
+          "target": "shared/demo.css"
+        },
+        {
+          "source": "LICENSE",
+          "target": "LICENSE"
+        },
+        {
+          "source": "ink-split/print.js",
+          "target": "ink-split/print.js"
+        },
+        {
+          "source": "shared/printing.js",
+          "target": "shared/printing.js"
+        },
+        {
+          "source": "shared/printing.css",
+          "target": "shared/printing.css"
+        }
+      ]
+    }
+  ]
+}
