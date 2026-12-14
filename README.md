@@ -8,30 +8,27 @@ Run `npm run preview`, then open `http://localhost:8080/`. Node.js 20+ runs the 
 
 | Component | Tag | What it does |
 | --- | --- | --- |
-| Signal Toggle | `relay-toggle` | Pressed-state control with a quick registration bounce |
-| Panel Counter | `relay-counter` | Bounded step buttons, announced count, and native progress |
-| Frame Tabs | `relay-tabs` | Linked panels, roving focus, Home/End, and arrows |
-| Panel Peel | `relay-peel` | Direct-manipulation foil fold, spring rollback, and native details control |
-| Press Copy | `relay-copy` | Clipboard feedback with a manual-selection fallback |
-| Ink Split | `relay-split` | Keyboard-operable spot-color mix |
+| [Signal Toggle](./signal-toggle/) | `relay-toggle` | Pressed-state control with a quick registration bounce |
+| [Panel Counter](./panel-counter/) | `relay-counter` | Bounded step buttons, announced count, and native progress |
+| [Frame Tabs](./frame-tabs/) | `relay-tabs` | Linked panels, roving focus, Home/End, and arrows |
+| [Panel Peel](./panel-peel/) | `relay-peel` | Direct-manipulation foil fold, spring rollback, and native details control |
+| [Press Copy](./press-copy/) | `relay-copy` | Clipboard feedback with a manual-selection fallback |
+| [Ink Split](./ink-split/) | `relay-split` | Keyboard-operable spot-color mix |
 
-## Add a component
+## Add one component
 
-Copy the `src` files, keep their relative paths, and serve them from your site:
+Each of the six top-level folders has its own standalone demo, README, style and independent ES module. In a source checkout serve the folder and its referenced `shared/` files together. The umbrella import and `components.css` remain supported.
 
 ```html
-<link rel="stylesheet" href="./src/components.css">
-<script type="module" src="./src/index.js"></script>
-
-<relay-toggle>
-  <button type="button" aria-pressed="false">
-    Live signal <span data-indicator aria-hidden="true">OFF</span>
-  </button>
-</relay-toggle>
+<link rel="stylesheet" href="./signal-toggle/styles.css">
+<script type="module" src="./signal-toggle/index.js"></script>
+<relay-toggle><button type="button" aria-pressed="false">Live signal</button></relay-toggle>
 ```
 
-A bundler can instead import `halftone-relay-ui` and `halftone-relay-ui/components.css` after installing an authorized release tarball. This repository does not assume npmjs.com publication. `components.css` is scoped to the controls; `relay.css` is specific to the gallery.
+Run `npm run pack:components` to build six no-dependency scoped tarballs into `component-dist/`. The command installs each on its own offline and asserts it registers exactly its own custom element. You do not need the umbrella archive or network to install a component tarball. GitHub Packages availability must be verified for an exact version separately; no publication to npmjs.com is assumed.
 
+- [Component folders and distribution](docs/distribution.md)
+- [Bare declarative example](declarative/) · [Custom elements manifest](custom-elements.json) · [LLM index](llms.txt) · [Support](SUPPORT.md)
 - [Component markup and events](docs/components.md)
 - [Keyboard, motion and fallback behavior](docs/accessibility.md)
 - [Release and deployment](docs/release.md)
