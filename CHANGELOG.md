@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- Moved the six controls into independently runnable component directories, retaining the umbrella and gallery.
+- Added isolated offline-verified scoped packages, source-copy registry entries, and generated Pages compatibility redirects for the previous entry paths.
+
 ## 1.2.0
 
 - Added original layered workshop art and distinct mechanical motion to every control: rolling ink transfer, geared numbering chase, perspective registration plates, textured reverse fold and delayed print reveal, confirmed label feed, and a grainy value-driven brayer.
