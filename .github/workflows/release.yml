@@ -1,0 +1,68 @@
+name: Publish verified v1.0.0 release
+on:
+  workflow_run:
+    workflows: ['Verify and deploy Pages']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: initial-github-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Verify current commit and live gallery
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          main=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          test "$main" = "$VERIFIED_SHA"
+          curl --fail --silent --show-error --location --retry 10 --retry-all-errors "https://brajesh31-dev.github.io/$(basename "$GITHUB_REPOSITORY")/version.json?commit=$VERIFIED_SHA" -o /tmp/gallery-version.json
+          node -e 'const fs=require("node:fs"),a=require("node:assert/strict");a.equal(JSON.parse(fs.readFileSync("/tmp/gallery-version.json","utf8")).commit,process.env.VERIFIED_SHA)'
+      - name: Pack and verify offline installation
+        run: |
+          set -euo pipefail
+          test "$(node -p "require('./package.json').version")" = 1.0.0
+          npm test
+          mkdir -p /tmp/dist /tmp/smoke
+          npm --ignore-scripts pack --pack-destination /tmp/dist
+          package=$(node -p "require('./package.json').name")
+          root="$PWD"
+          pushd /tmp/smoke >/dev/null
+          npm init -y >/dev/null
+          npm install --offline --no-audit --ignore-scripts /tmp/dist/*.tgz
+          node --input-type=module -e 'const u=import.meta.resolve(process.argv[1]); if(!u.includes("/node_modules/")) process.exit(1)' "$package"
+          popd >/dev/null
+          git archive --format=zip --prefix="$(basename "$GITHUB_REPOSITORY")-1.0.0/" --output="/tmp/dist/$(basename "$GITHUB_REPOSITORY")-1.0.0-source.zip" HEAD
+          cd /tmp/dist; sha256sum *.tgz *.zip > SHA256SUMS
+      - name: Publish and independently verify release downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          if gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.0.0" --jq .object.sha)" = "$VERIFIED_SHA"
+          else
+            if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.0.0" >/dev/null 2>&1; then
+              echo "Existing tag without release; refusing to modify it" >&2; exit 1
+            fi
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$VERIFIED_SHA"
+            gh release create v1.0.0 /tmp/dist/*.tgz /tmp/dist/*.zip /tmp/dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$VERIFIED_SHA" --title "v1.0.0" --notes "First release: six original Web Components, a live GitHub Pages gallery, integration and accessibility documentation, and downloadable MIT-licensed source and package artifacts. The package download is separate from the public npm registry."
+          fi
+          mkdir -p /tmp/verify-downloads
+          gh release download v1.0.0 -R "$GITHUB_REPOSITORY" -D /tmp/verify-downloads
+          cd /tmp/verify-downloads && sha256sum --check SHA256SUMS

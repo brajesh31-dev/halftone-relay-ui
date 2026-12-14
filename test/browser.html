@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Halftone smoke</title><link rel="stylesheet" href="../src/components.css">
+<relay-toggle><button aria-pressed="false"><span data-indicator>OFF</span></button></relay-toggle>
+<relay-counter max="3" value="2"><button data-step="1">+</button><output></output><progress></progress></relay-counter>
+<relay-tabs><div data-tablist><button data-tab>A</button><button data-tab>B</button></div><p data-panel>One</p><p data-panel>Two</p></relay-tabs>
+<relay-peel><details><summary>Open</summary>Paper</details></relay-peel>
+<relay-copy><input value="Proof"><button>Copy</button><output data-copy-status></output></relay-copy>
+<relay-split><input type="range" min="0" max="100"><output></output></relay-split>
+<pre id="result"></pre><script type="module">
+import '../src/index.js';const q=s=>document.querySelector(s);
+function is(value,label){if(!value)throw Error(label);}
+try{
+q('relay-toggle button').click();is(q('[data-indicator]').textContent==='ON','toggle');
+q('relay-counter button').click();q('relay-counter button').click();is(q('relay-counter output').value==='3 / 3','counter bounds');
+q('[data-tab]').dispatchEvent(new KeyboardEvent('keydown',{bubbles:true,key:'End'}));is(document.activeElement===document.querySelectorAll('[data-tab]')[1]&&!document.querySelectorAll('[data-panel]')[1].hidden,'keyboard tabs');
+q('summary').click();is(q('details').open,'peel');
+const press=q('relay-copy button');press.click();await new Promise(r=>setTimeout(r,250));
+is(/Copied|Clipboard unavailable/.test(q('[data-copy-status]').textContent),'clipboard success or fallback');
+const range=q('relay-split input');range.value='37';range.dispatchEvent(new Event('input'));is(q('relay-split output').value==='37% red','split slider');
+document.documentElement.dataset.result='passed';
+}catch(e){document.documentElement.dataset.result='failed';q('#result').textContent=e.message;}
+</script></html>

@@ -18,8 +18,13 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+      - name: Browser interactions
+        run: |
+          google-chrome --headless --no-sandbox --disable-gpu --allow-file-access-from-files --virtual-time-budget=3000 --dump-dom "file://$PWD/test/browser.html" > /tmp/halftone.html
+          grep -q 'data-result="passed"' /tmp/halftone.html
       - run: npm run build
       - run: npm pack --dry-run
+      - run: printf '{"commit":"%s"}\n' "$GITHUB_SHA" > dist/version.json
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
