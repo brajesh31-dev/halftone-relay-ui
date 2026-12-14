@@ -1,5 +1,12 @@
 # Halftone Relay UI
 
+![Original two-ink print-shop banner with an illustrated registration press and inked proof](docs/visuals/halftone-relay-hero.svg)
+
+[![Live demo](https://img.shields.io/badge/Pages-live-b34832)](https://brajesh31-dev.github.io/halftone-relay-ui/)
+[![GitHub release v1.3.0](https://img.shields.io/badge/Release-v1.3.0-594054)](https://github.com/brajesh31-dev/halftone-relay-ui/releases/tag/v1.3.0)
+[![Download the npm-format archive](https://img.shields.io/badge/Package-tarball-94612f)](https://github.com/brajesh31-dev/halftone-relay-ui/releases/download/v1.3.0/halftone-relay-ui-1.3.0.tgz)
+[![MIT License](https://img.shields.io/badge/License-MIT-2c645e)](https://github.com/brajesh31-dev/halftone-relay-ui/blob/33c0c6e5521436ae5391ecff5e1cf64375772685/LICENSE)
+
 **Motion with ink.** Six browser-native controls in an original two-ink comic-print visual system: paper cream, spot red, registration shadows, and a hand-built halftone pattern. The optional print-shop art adds CSS-built lever, gearing, registration plates, feed rollers, and a hand-controlled brayer, alongside the existing paper fold. No runtime dependencies or third-party assets.
 
 [Live gallery](https://brajesh31-dev.github.io/halftone-relay-ui/) · [Bare HTML controls](https://brajesh31-dev.github.io/halftone-relay-ui/declarative/) · [Documentation](docs/README.md) · [GitHub releases](https://github.com/brajesh31-dev/halftone-relay-ui/releases)
