@@ -1,4 +1,5 @@
 @import './plate-peel.css';
+@import './print-shop.css';
 /* Halftone Relay UI | Copyright (c) 2026 Brajesh Kumar | MIT */
 :root{--ink:#1d191f;--paper:#fbf3dc;--red:#ed4a37;--yellow:#f9db48;--pink:#f0a4c9;--offset:4px;--line:3px;font:100%/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper);color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
@@ -34,3 +35,6 @@ footer{border-top:3px solid;padding:1.2rem 0 2rem;display:flex;justify-content:s
 @media(max-width:670px){.hero,.grid{grid-template-columns:1fr}.poster{width:calc(100% - .75rem);max-height:300px}.mast{align-items:start}.wrap{width:calc(100% - 2rem)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){button[aria-pressed=true],button[aria-selected=true]{border-style:double;border-width:4px}.poster,.swatch{border-color:CanvasText}}
+
+/* Match neighbouring workshop scenes without imposing a fixed mobile card height. */
+.card .demo{align-items:start}.card .demo> :is(relay-toggle,relay-counter,relay-tabs,relay-peel,relay-copy,relay-split){align-self:center}.orb{max-width:290px;filter:drop-shadow(5px 5px 0 #a0354566)}
