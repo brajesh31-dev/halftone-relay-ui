@@ -1,0 +1,380 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "halftone-relay-ui",
+  "homepage": "https://brajesh31-dev.github.io/halftone-relay-ui/",
+  "items": [
+    {
+      "name": "signal-toggle",
+      "type": "registry:file",
+      "title": "Signal Toggle",
+      "description": "Pull the lever down and feed a fresh impression through the pressure drum.",
+      "files": [
+        {
+          "path": "signal-toggle/index.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/signal-toggle/index.js"
+        },
+        {
+          "path": "signal-toggle/styles.css",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/signal-toggle/styles.css"
+        },
+        {
+          "path": "signal-toggle/index.html",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/signal-toggle/index.html"
+        },
+        {
+          "path": "signal-toggle/README.md",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/signal-toggle/README.md"
+        },
+        {
+          "path": "shared/element.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/element.js"
+        },
+        {
+          "path": "shared/logic.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/logic.js"
+        },
+        {
+          "path": "shared/demo.css",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/demo.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/LICENSE"
+        },
+        {
+          "path": "signal-toggle/print.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/signal-toggle/print.js"
+        },
+        {
+          "path": "shared/printing.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/printing.js"
+        },
+        {
+          "path": "shared/printing.css",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/printing.css"
+        }
+      ]
+    },
+    {
+      "name": "panel-counter",
+      "type": "registry:file",
+      "title": "Panel Counter",
+      "description": "Advance or reverse the numbered type tray to pull a new proof.",
+      "files": [
+        {
+          "path": "panel-counter/index.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/panel-counter/index.js"
+        },
+        {
+          "path": "panel-counter/styles.css",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/panel-counter/styles.css"
+        },
+        {
+          "path": "panel-counter/index.html",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/panel-counter/index.html"
+        },
+        {
+          "path": "panel-counter/README.md",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/panel-counter/README.md"
+        },
+        {
+          "path": "shared/element.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/element.js"
+        },
+        {
+          "path": "shared/logic.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/logic.js"
+        },
+        {
+          "path": "shared/demo.css",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/demo.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/LICENSE"
+        },
+        {
+          "path": "panel-counter/print.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/panel-counter/print.js"
+        },
+        {
+          "path": "shared/printing.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/printing.js"
+        },
+        {
+          "path": "shared/printing.css",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/printing.css"
+        }
+      ]
+    },
+    {
+      "name": "frame-tabs",
+      "type": "registry:file",
+      "title": "Frame Tabs",
+      "description": "Slide between three separate registration plates and feel each one seat.",
+      "files": [
+        {
+          "path": "frame-tabs/index.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/frame-tabs/index.js"
+        },
+        {
+          "path": "frame-tabs/styles.css",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/frame-tabs/styles.css"
+        },
+        {
+          "path": "frame-tabs/index.html",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/frame-tabs/index.html"
+        },
+        {
+          "path": "frame-tabs/README.md",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/frame-tabs/README.md"
+        },
+        {
+          "path": "shared/element.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/element.js"
+        },
+        {
+          "path": "shared/logic.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/logic.js"
+        },
+        {
+          "path": "shared/demo.css",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/demo.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/LICENSE"
+        },
+        {
+          "path": "frame-tabs/print.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/frame-tabs/print.js"
+        },
+        {
+          "path": "shared/printing.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/printing.js"
+        },
+        {
+          "path": "shared/printing.css",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/printing.css"
+        }
+      ]
+    },
+    {
+      "name": "panel-peel",
+      "type": "registry:file",
+      "title": "Panel Peel",
+      "description": "Pull the top-right grip down and left. Let go early to snap it back, or pull through to lift the whole plate.",
+      "files": [
+        {
+          "path": "panel-peel/index.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/panel-peel/index.js"
+        },
+        {
+          "path": "panel-peel/styles.css",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/panel-peel/styles.css"
+        },
+        {
+          "path": "panel-peel/index.html",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/panel-peel/index.html"
+        },
+        {
+          "path": "panel-peel/README.md",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/panel-peel/README.md"
+        },
+        {
+          "path": "shared/element.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/element.js"
+        },
+        {
+          "path": "shared/logic.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/logic.js"
+        },
+        {
+          "path": "shared/demo.css",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/demo.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/LICENSE"
+        },
+        {
+          "path": "panel-peel/plate-peel.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/panel-peel/plate-peel.js"
+        },
+        {
+          "path": "panel-peel/plate.css",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/panel-peel/plate.css"
+        }
+      ]
+    },
+    {
+      "name": "press-copy",
+      "type": "registry:file",
+      "title": "Press Copy",
+      "description": "Feed a fresh label through the roller when the proof number copies.",
+      "files": [
+        {
+          "path": "press-copy/index.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/press-copy/index.js"
+        },
+        {
+          "path": "press-copy/styles.css",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/press-copy/styles.css"
+        },
+        {
+          "path": "press-copy/index.html",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/press-copy/index.html"
+        },
+        {
+          "path": "press-copy/README.md",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/press-copy/README.md"
+        },
+        {
+          "path": "shared/element.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/element.js"
+        },
+        {
+          "path": "shared/logic.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/logic.js"
+        },
+        {
+          "path": "shared/demo.css",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/demo.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/LICENSE"
+        },
+        {
+          "path": "press-copy/print.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/press-copy/print.js"
+        },
+        {
+          "path": "shared/printing.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/printing.js"
+        },
+        {
+          "path": "shared/printing.css",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/printing.css"
+        }
+      ]
+    },
+    {
+      "name": "ink-split",
+      "type": "registry:file",
+      "title": "Ink Split",
+      "description": "Move the brayer across the grained bed to mix red and gold ink.",
+      "files": [
+        {
+          "path": "ink-split/index.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/ink-split/index.js"
+        },
+        {
+          "path": "ink-split/styles.css",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/ink-split/styles.css"
+        },
+        {
+          "path": "ink-split/index.html",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/ink-split/index.html"
+        },
+        {
+          "path": "ink-split/README.md",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/ink-split/README.md"
+        },
+        {
+          "path": "shared/element.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/element.js"
+        },
+        {
+          "path": "shared/logic.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/logic.js"
+        },
+        {
+          "path": "shared/demo.css",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/demo.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/LICENSE"
+        },
+        {
+          "path": "ink-split/print.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/ink-split/print.js"
+        },
+        {
+          "path": "shared/printing.js",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/printing.js"
+        },
+        {
+          "path": "shared/printing.css",
+          "type": "registry:file",
+          "target": "~/public/halftone-relay/shared/printing.css"
+        }
+      ]
+    }
+  ]
+}
