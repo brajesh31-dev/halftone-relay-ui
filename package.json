@@ -1,6 +1,6 @@
 {
   "name": "halftone-relay-ui",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Six comic-press Web Components with accessible motion and an interactive gallery.",
   "type": "module",
   "license": "MIT",
