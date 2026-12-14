@@ -1,0 +1,10 @@
+@import './plate.css';
+/* Halftone Relay UI | MIT | Copyright (c) 2026 Brajesh Kumar */
+relay-peel{--relay-ink:#1d191f;--relay-paper:#fbf3dc;--relay-red:#ed4a37;--relay-yellow:#f9db48;box-sizing:border-box;display:block;color:var(--relay-ink);font:inherit}
+relay-peel :focus-visible{outline:3px solid #14469c;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){relay-peel *{animation:none!important;transition:none!important}}
+relay-peel details{background:var(--relay-paper);border:2px solid var(--relay-ink);padding:.55rem}
+relay-peel details[open] p{animation:relay-details-in .24s ease-out both}
+relay-peel summary{min-block-size:44px;cursor:pointer;font-weight:700}
+@keyframes relay-details-in{from{transform:translateY(5px);opacity:.5}to{transform:none;opacity:1}}
+
