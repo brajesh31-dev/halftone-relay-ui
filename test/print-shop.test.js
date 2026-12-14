@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { brayerPose, contactPressure, impressionFraction, mountPrintShop } from '../src/print-shop.js';
+import { brayerPose } from '../ink-split/print.js';
+import { impressionFraction } from '../panel-counter/print.js';
+import { contactPressure } from '../shared/printing.js';
+import { mountPrintShop } from '../signal-toggle/print.js';
 test('bounded proof tray does not travel outside its stops', () => {
   assert.equal(impressionFraction(-3, 0, 12), 0);
   assert.equal(impressionFraction(3, 0, 12), .25);
@@ -27,5 +30,5 @@ test('press responds to in-button depth and stylus pressure without overflow', (
   assert.equal(contactPressure(20, 40, 1.2), 1);
 });
 test('existing author markup does not gain art without explicit opt-in', () => {
-  assert.equal(mountPrintShop({hasAttribute: () => false}, 'signal', [], new AbortController().signal), null);
+  assert.equal(mountPrintShop({hasAttribute: () => false}, [], new AbortController().signal), null);
 });
