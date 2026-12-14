@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { measurePull, shouldCommit, springStep, mountPlatePeel } from '../src/plate-peel.js';
+import { measurePull, shouldCommit, springStep, mountPlatePeel } from '../panel-peel/plate-peel.js';
 
 test('diagonal pull tracks both axes, ignores wrong-way motion, and caps at full peel', () => {
   assert.equal(measurePull(18, -8, 200, 120), 0);
