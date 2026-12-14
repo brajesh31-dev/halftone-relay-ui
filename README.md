@@ -11,7 +11,7 @@ Run `npm run preview`, then open `http://localhost:8080/`. Node.js 20+ runs the 
 | Signal Toggle | `relay-toggle` | Pressed-state control with a quick registration bounce |
 | Panel Counter | `relay-counter` | Bounded step buttons, announced count, and native progress |
 | Frame Tabs | `relay-tabs` | Linked panels, roving focus, Home/End, and arrows |
-| Panel Peel | `relay-peel` | Native details disclosure with a reveal |
+| Panel Peel | `relay-peel` | Direct-manipulation foil fold, spring rollback, and native details control |
 | Press Copy | `relay-copy` | Clipboard feedback with a manual-selection fallback |
 | Ink Split | `relay-split` | Keyboard-operable spot-color mix |
 
