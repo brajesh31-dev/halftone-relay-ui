@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Six Halftone Relay controls declared directly in HTML, without workshop art."><title>Halftone Relay UI · Bare HTML controls</title><link rel="stylesheet" href="../shared/demo.css"><link rel="stylesheet" href="../components.css"><script type="module" src="../halftone-relay-ui.js"></script>
+<style>.bare-grid{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:1.25rem 0 2rem}.bare-grid section{padding:.8rem;background:#fff8e8;border:2px solid;min-width:0}.bare-grid h2{font-size:1rem;margin:0 0 .65rem}.bare-grid button{white-space:normal}@media(max-width:560px){.bare-grid{grid-template-columns:1fr}}</style>
+</head><body><main class="component-demo"><header><a href="../">Halftone Relay gallery</a><h1>Bare HTML controls</h1><p>One small declaration per component, using native controls without the optional print-shop artwork.</p></header>
+<div class="bare-grid">
+<section><h2>Signal Toggle</h2>
+<relay-toggle><button type="button" aria-pressed="false">Live signal <span data-indicator aria-hidden="true">OFF</span></button></relay-toggle>
+</section>
+<section><h2>Panel Counter</h2>
+<relay-counter min="0" max="9" value="2"><button type="button" data-step="-1" aria-label="Remove impression">−</button><output aria-live="polite"></output><button type="button" data-step="1" aria-label="Add impression">+</button><progress aria-label="Impressions"></progress></relay-counter>
+</section>
+<section><h2>Frame Tabs</h2>
+<relay-tabs><div data-tablist aria-label="Printing stage"><button type="button" data-tab>Sketch</button><button type="button" data-tab>Ink</button></div><p data-panel>Draft the shapes.</p><p data-panel>Register the plate.</p></relay-tabs>
+</section>
+<section><h2>Panel Peel</h2>
+<relay-peel><details><summary>Print notes</summary><p>Two ink plates, one print.</p></details></relay-peel>
+</section>
+<section><h2>Press Copy</h2>
+<relay-copy><label>Proof code <input readonly value="HR-024"></label><button type="button">Copy</button><span role="status" data-copy-status></span></relay-copy>
+</section>
+<section><h2>Ink Split</h2>
+<relay-split><div class="swatch" aria-hidden="true"></div><label>Red fraction <input type="range" min="0" max="100" value="42"></label><output></output></relay-split>
+</section>
+</div><footer>Original code and artwork © 2026 Brajesh Kumar · MIT</footer></main></body></html>
