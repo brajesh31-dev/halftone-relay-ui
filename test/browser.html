@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>Halftone smoke</title><link rel="stylesheet" href="../src/components.css">
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Halftone smoke</title><link rel="stylesheet" href="../components.css">
 <relay-toggle><button aria-pressed="false"><span data-indicator>OFF</span></button></relay-toggle>
 <relay-counter max="3" value="2"><button data-step="1">+</button><output></output><progress></progress></relay-counter>
 <relay-tabs><div data-tablist><button data-tab>A</button><button data-tab>B</button></div><p data-panel>One</p><p data-panel>Two</p></relay-tabs>
@@ -6,7 +6,7 @@
 <relay-copy><input value="Proof"><button>Copy</button><output data-copy-status></output></relay-copy>
 <relay-split><input type="range" min="0" max="100"><output></output></relay-split>
 <pre id="result"></pre><script type="module">
-import '../src/index.js';const q=s=>document.querySelector(s);
+import '../halftone-relay-ui.js';const q=s=>document.querySelector(s);
 function is(value,label){if(!value)throw Error(label);}
 try{
 q('relay-toggle button').click();is(q('[data-indicator]').textContent==='ON','toggle');
