@@ -1,4 +1,5 @@
 import { clamp, tabDestination } from './logic.js';
+import { mountPlatePeel } from './plate-peel.js';
 
 function changed(node, key, value) {
   node.dispatchEvent(new CustomEvent('relay-change', {
@@ -105,7 +106,9 @@ class FrameTabs extends RelayElement {
 class PanelPeel extends RelayElement {
   mount() {
     const details = this.querySelector('details');
+    if (!details) return;
     this.on(details, 'toggle', () => changed(this, 'open', details.open));
+    mountPlatePeel(this, details, this.controller.signal);
   }
 }
 
