@@ -16,3 +16,7 @@ document.addEventListener('relay-change', ({ detail }) => {
 ```
 
 Theme `--relay-ink`, `--relay-paper`, `--relay-red`, and `--relay-yellow` on each host; check focus and contrast against the destination background.
+
+## Optional workshop art
+
+Add `data-print-shop` to `relay-toggle`, `relay-counter`, `relay-tabs`, `relay-copy`, or `relay-split`. The component adds a visual print object while preserving the documented button, tab, clipboard and slider API. The image-like layers are hidden from assistive technology; native state and status output remain authoritative. Panel Peel uses its separately documented decorative plate markup. The gallery includes all six stations.
