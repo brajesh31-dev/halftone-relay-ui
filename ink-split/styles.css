@@ -1,0 +1,19 @@
+@import '../shared/printing.css';
+/* Halftone Relay UI | MIT | Copyright (c) 2026 Brajesh Kumar */
+relay-split{--relay-ink:#1d191f;--relay-paper:#fbf3dc;--relay-red:#ed4a37;--relay-yellow:#f9db48;box-sizing:border-box;display:block;color:var(--relay-ink);font:inherit}
+relay-split :focus-visible{outline:3px solid #14469c;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){relay-split *{animation:none!important;transition:none!important}}
+relay-split .swatch{height:38px;background:linear-gradient(90deg,var(--relay-red) var(--mix,50%),var(--relay-yellow) var(--mix,50%));border:2px solid var(--relay-ink)}
+relay-split label{display:grid;gap:.35rem}
+relay-split input{width:100%;min-height:24px;accent-color:#ad281a}
+.relay-shop-split .rs-floor{background:repeating-linear-gradient(90deg,#21192938 0 1px,transparent 1px 5px),#b489aa}
+.rs-ink-bed{position:absolute;inset:13% 10%;border:2px solid #311d39;box-shadow:3px 3px #7821487a;
+  background:radial-gradient(#3d1b3670 19%,transparent 23%) 0 0 / 5px 5px,
+    repeating-linear-gradient(4deg,#6b265127 0 1px,transparent 1px 5px),
+    linear-gradient(108deg,#d63939 0%,#ed533b max(0%,calc(var(--ink-edge,50%) - var(--ink-spread,12%))),#e98740 var(--ink-edge,50%),#f5ca4d min(100%,calc(var(--ink-edge,50%) + var(--ink-spread,12%))),#ffd16c 100%);}
+.rs-brayer{width:41%;position:absolute;top:49%;height:23px;left:var(--brayer-x,50%);transform:translateX(-50%) rotate(var(--brayer-tilt,0deg));}
+.rs-brayer-drum{background:repeating-linear-gradient(2deg,#f9c29275 0 1px,transparent 1px 3px),linear-gradient(#d92a43,#592946 75%,#3e2136);background-position:0 var(--brayer-turn,0px);position:absolute;inset:0;border-radius:5px;border:2px solid #24172c;box-shadow:3px 4px #631f3bb0;}
+.rs-brayer::before{content:'';position:absolute;width:44%;height:84%;left:48%;bottom:115%;border:solid #38263b;border-width:3px 3px 0 0;border-radius:0 8px 0 0;transform:rotate(-24deg);}
+.rs-brayer::after{content:'';position:absolute;width:29%;height:11px;left:83%;bottom:165%;background:linear-gradient(#ffbd63,#b44e4f);border:2px solid #41283c;border-radius:7px;transform:rotate(-24deg);}
+relay-split[data-print-shop]:has(.relay-shop) .swatch{display:none}
+@media(forced-colors:active){relay-split[data-print-shop]:has(.relay-shop) .swatch{display:block}}
