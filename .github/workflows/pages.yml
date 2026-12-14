@@ -24,7 +24,8 @@ jobs:
           grep -q 'data-result="passed"' /tmp/halftone.html
       - run: npm run build
       - run: npm pack --dry-run
-      - run: printf '{"commit":"%s"}\n' "$GITHUB_SHA" > dist/version.json
+      - run: npm run pack:components
+      - run: node -e "if(require('./dist/version.json').commit!==process.env.GITHUB_SHA)process.exit(1)"
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
