@@ -1,4 +1,4 @@
-name: Publish verified v1.0.0 release
+name: Publish verified version
 on:
   workflow_run:
     workflows: ['Verify and deploy Pages']
@@ -22,7 +22,23 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
+      - name: Identify an unpublished version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "RELEASE_VERSION=$version" >> "$GITHUB_ENV"
+          if gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'publish=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Verify current commit and live gallery
+        if: steps.version.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
@@ -33,9 +49,9 @@ jobs:
           curl --fail --silent --show-error --location --retry 10 --retry-all-errors "https://brajesh31-dev.github.io/$(basename "$GITHUB_REPOSITORY")/version.json?commit=$VERIFIED_SHA" -o /tmp/gallery-version.json
           node -e 'const fs=require("node:fs"),a=require("node:assert/strict");a.equal(JSON.parse(fs.readFileSync("/tmp/gallery-version.json","utf8")).commit,process.env.VERIFIED_SHA)'
       - name: Pack and verify offline installation
+        if: steps.version.outputs.publish == 'true'
         run: |
           set -euo pipefail
-          test "$(node -p "require('./package.json').version")" = 1.0.0
           npm test
           mkdir -p /tmp/dist /tmp/smoke
           npm --ignore-scripts pack --pack-destination /tmp/dist
@@ -46,23 +62,24 @@ jobs:
           npm install --offline --no-audit --ignore-scripts /tmp/dist/*.tgz
           node --input-type=module -e 'const u=import.meta.resolve(process.argv[1]); if(!u.includes("/node_modules/")) process.exit(1)' "$package"
           popd >/dev/null
-          git archive --format=zip --prefix="$(basename "$GITHUB_REPOSITORY")-1.0.0/" --output="/tmp/dist/$(basename "$GITHUB_REPOSITORY")-1.0.0-source.zip" HEAD
+          git archive --format=zip --prefix="$(basename "$GITHUB_REPOSITORY")-$RELEASE_VERSION/" --output="/tmp/dist/$(basename "$GITHUB_REPOSITORY")-$RELEASE_VERSION-source.zip" HEAD
           cd /tmp/dist; sha256sum *.tgz *.zip > SHA256SUMS
       - name: Publish and independently verify release downloads
+        if: steps.version.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
-          if gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.0.0" --jq .object.sha)" = "$VERIFIED_SHA"
+          if gh release view "v$RELEASE_VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$RELEASE_VERSION" --jq .object.sha)" = "$VERIFIED_SHA"
           else
-            if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.0.0" >/dev/null 2>&1; then
+            if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$RELEASE_VERSION" >/dev/null 2>&1; then
               echo "Existing tag without release; refusing to modify it" >&2; exit 1
             fi
             test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$VERIFIED_SHA"
-            gh release create v1.0.0 /tmp/dist/*.tgz /tmp/dist/*.zip /tmp/dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$VERIFIED_SHA" --title "v1.0.0" --notes "First release: six original Web Components, a live GitHub Pages gallery, integration and accessibility documentation, and downloadable MIT-licensed source and package artifacts. The package download is separate from the public npm registry."
+            gh release create "v$RELEASE_VERSION" /tmp/dist/*.tgz /tmp/dist/*.zip /tmp/dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$VERIFIED_SHA" --title "v$RELEASE_VERSION" --notes "Verified Web Components, live GitHub Pages gallery, and MIT-licensed source and package artifacts. See CHANGELOG.md for this version's changes. The package download is separate from public npm registry publication."
           fi
           mkdir -p /tmp/verify-downloads
-          gh release download v1.0.0 -R "$GITHUB_REPOSITORY" -D /tmp/verify-downloads
+          gh release download "v$RELEASE_VERSION" -R "$GITHUB_REPOSITORY" -D /tmp/verify-downloads
           cd /tmp/verify-downloads && sha256sum --check SHA256SUMS
