@@ -1,6 +1,6 @@
 # Halftone Relay UI
 
-**Motion with ink.** Six browser-native controls in an original two-ink comic-print visual system: paper cream, spot red, registration shadows, and a hand-built halftone pattern. No runtime dependencies and no fonts, imagery, or icon sets to download.
+**Motion with ink.** Six browser-native controls in an original two-ink comic-print visual system: paper cream, spot red, registration shadows, and a hand-built halftone pattern. The optional print-shop art adds CSS-built lever, gearing, registration plates, feed rollers, and a hand-controlled brayer, alongside the existing paper fold. No runtime dependencies or third-party assets.
 
 ## Try the gallery
 
