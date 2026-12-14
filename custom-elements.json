@@ -1,0 +1,425 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "README.md",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "signal-toggle/index.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SignalToggle",
+          "tagName": "relay-toggle",
+          "customElement": true,
+          "description": "Supply a button with aria-pressed and optional data-indicator. Space or Enter toggles the same native button. Optional print-shop art may visually compress the press.",
+          "attributes": [
+            {
+              "name": "data-print-shop",
+              "type": {
+                "text": "boolean presence attribute"
+              },
+              "description": "Opt into the optional animated print-shop scene."
+            }
+          ],
+          "events": [
+            {
+              "name": "relay-change",
+              "description": "Whether the native button is pressed.",
+              "type": {
+                "text": "CustomEvent<{ key: 'pressed'; value: boolean }>"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--relay-ink",
+              "description": "Theme ink color for this control."
+            },
+            {
+              "name": "--relay-paper",
+              "description": "Theme paper color for this control."
+            },
+            {
+              "name": "--relay-red",
+              "description": "Theme red color for this control."
+            },
+            {
+              "name": "--relay-yellow",
+              "description": "Theme yellow color for this control."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SignalToggle",
+          "declaration": {
+            "name": "SignalToggle",
+            "module": "signal-toggle/index.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "relay-toggle",
+          "declaration": {
+            "name": "SignalToggle",
+            "module": "signal-toggle/index.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "panel-counter/index.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PanelCounter",
+          "tagName": "relay-counter",
+          "customElement": true,
+          "description": "Supply buttons with numeric data-step, an output, and optional labelled progress. Set min, max and initial value. The component reflects current value to its attribute; later external writes are not observed.",
+          "attributes": [
+            {
+              "name": "data-print-shop",
+              "type": {
+                "text": "boolean presence attribute"
+              },
+              "description": "Opt into the optional animated print-shop scene."
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "description": "Initial bound."
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "Initial bound."
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "Initial count, reflected after changes."
+            }
+          ],
+          "events": [
+            {
+              "name": "relay-change",
+              "description": "The bounded current count.",
+              "type": {
+                "text": "CustomEvent<{ key: 'count'; value: number }>"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--relay-ink",
+              "description": "Theme ink color for this control."
+            },
+            {
+              "name": "--relay-paper",
+              "description": "Theme paper color for this control."
+            },
+            {
+              "name": "--relay-red",
+              "description": "Theme red color for this control."
+            },
+            {
+              "name": "--relay-yellow",
+              "description": "Theme yellow color for this control."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PanelCounter",
+          "declaration": {
+            "name": "PanelCounter",
+            "module": "panel-counter/index.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "relay-counter",
+          "declaration": {
+            "name": "PanelCounter",
+            "module": "panel-counter/index.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "frame-tabs/index.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "FrameTabs",
+          "tagName": "relay-tabs",
+          "customElement": true,
+          "description": "Supply a named data-tablist, data-tab buttons, and the same number of data-panel elements in order. Home/End and arrows wrap in the proper writing direction.",
+          "attributes": [
+            {
+              "name": "data-print-shop",
+              "type": {
+                "text": "boolean presence attribute"
+              },
+              "description": "Opt into the optional animated print-shop scene."
+            }
+          ],
+          "events": [
+            {
+              "name": "relay-change",
+              "description": "The selected zero-based tab index.",
+              "type": {
+                "text": "CustomEvent<{ key: 'tab'; value: number }>"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--relay-ink",
+              "description": "Theme ink color for this control."
+            },
+            {
+              "name": "--relay-paper",
+              "description": "Theme paper color for this control."
+            },
+            {
+              "name": "--relay-red",
+              "description": "Theme red color for this control."
+            },
+            {
+              "name": "--relay-yellow",
+              "description": "Theme yellow color for this control."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "FrameTabs",
+          "declaration": {
+            "name": "FrameTabs",
+            "module": "frame-tabs/index.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "relay-tabs",
+          "declaration": {
+            "name": "FrameTabs",
+            "module": "frame-tabs/index.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "panel-peel/index.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PanelPeel",
+          "tagName": "relay-peel",
+          "customElement": true,
+          "description": "Supply details and summary. Optional decorative data-peel-plate slots support a physical corner drag with spring reversal. Escape or pointer cancellation returns an uncommitted gesture.",
+          "attributes": [],
+          "events": [
+            {
+              "name": "relay-change",
+              "description": "Whether the native details disclosure is open.",
+              "type": {
+                "text": "CustomEvent<{ key: 'open'; value: boolean }>"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--relay-ink",
+              "description": "Theme ink color for this control."
+            },
+            {
+              "name": "--relay-paper",
+              "description": "Theme paper color for this control."
+            },
+            {
+              "name": "--relay-red",
+              "description": "Theme red color for this control."
+            },
+            {
+              "name": "--relay-yellow",
+              "description": "Theme yellow color for this control."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PanelPeel",
+          "declaration": {
+            "name": "PanelPeel",
+            "module": "panel-peel/index.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "relay-peel",
+          "declaration": {
+            "name": "PanelPeel",
+            "module": "panel-peel/index.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "press-copy/index.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PressCopy",
+          "tagName": "relay-copy",
+          "customElement": true,
+          "description": "Supply a labelled readonly text input, button and role=status feedback. On denied clipboard access the control selects the real text for manual copying.",
+          "attributes": [
+            {
+              "name": "data-print-shop",
+              "type": {
+                "text": "boolean presence attribute"
+              },
+              "description": "Opt into the optional animated print-shop scene."
+            }
+          ],
+          "events": [
+            {
+              "name": "relay-change",
+              "description": "Whether the clipboard write succeeded.",
+              "type": {
+                "text": "CustomEvent<{ key: 'copied'; value: boolean }>"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--relay-ink",
+              "description": "Theme ink color for this control."
+            },
+            {
+              "name": "--relay-paper",
+              "description": "Theme paper color for this control."
+            },
+            {
+              "name": "--relay-red",
+              "description": "Theme red color for this control."
+            },
+            {
+              "name": "--relay-yellow",
+              "description": "Theme yellow color for this control."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PressCopy",
+          "declaration": {
+            "name": "PressCopy",
+            "module": "press-copy/index.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "relay-copy",
+          "declaration": {
+            "name": "PressCopy",
+            "module": "press-copy/index.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "ink-split/index.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "InkSplit",
+          "tagName": "relay-split",
+          "customElement": true,
+          "description": "Supply a labelled native range and an output. An optional swatch uses the --mix percentage. The optional printer's brayer follows the value.",
+          "attributes": [
+            {
+              "name": "data-print-shop",
+              "type": {
+                "text": "boolean presence attribute"
+              },
+              "description": "Opt into the optional animated print-shop scene."
+            }
+          ],
+          "events": [
+            {
+              "name": "relay-change",
+              "description": "The red percentage, rounded to an integer.",
+              "type": {
+                "text": "CustomEvent<{ key: 'mix'; value: number }>"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--relay-ink",
+              "description": "Theme ink color for this control."
+            },
+            {
+              "name": "--relay-paper",
+              "description": "Theme paper color for this control."
+            },
+            {
+              "name": "--relay-red",
+              "description": "Theme red color for this control."
+            },
+            {
+              "name": "--relay-yellow",
+              "description": "Theme yellow color for this control."
+            },
+            {
+              "name": "--mix",
+              "description": "Output CSS percentage on the host, used by the optional swatch."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "InkSplit",
+          "declaration": {
+            "name": "InkSplit",
+            "module": "ink-split/index.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "relay-split",
+          "declaration": {
+            "name": "InkSplit",
+            "module": "ink-split/index.js"
+          }
+        }
+      ]
+    }
+  ]
+}
