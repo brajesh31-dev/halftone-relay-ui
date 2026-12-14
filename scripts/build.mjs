@@ -1,0 +1,10 @@
+import { mkdir, copyFile, cp, writeFile, readFile } from 'node:fs/promises';
+const dir = new URL('../dist/', import.meta.url);
+await mkdir(dir, { recursive: true });
+await copyFile(new URL('../index.html', import.meta.url), new URL('index.html', dir));
+await copyFile(new URL('../LICENSE', import.meta.url), new URL('LICENSE', dir));
+await cp(new URL('../src/', import.meta.url), new URL('src/', dir), { recursive: true });
+await writeFile(new URL('.nojekyll', dir), '');
+const html = await readFile(new URL('index.html', dir), 'utf8');
+for (const item of ['./src/relay.css', './src/index.js']) if (!html.includes(item)) throw new Error('Build entry missing: ' + item);
+console.log('Static gallery ready in dist.');

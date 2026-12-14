@@ -1,0 +1,44 @@
+{
+  "name": "halftone-relay-ui",
+  "version": "1.0.0",
+  "description": "Six comic-press Web Components with accessible motion and an interactive gallery.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/halftone-relay-ui.git"
+  },
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "css",
+    "motion",
+    "accessible",
+    "halftone",
+    "ui-kit"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "src",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": "./src/index.js",
+    "./components.css": "./src/components.css"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "preview": "python3 -m http.server 8080"
+  },
+  "sideEffects": [
+    "./src/index.js",
+    "**/*.css"
+  ]
+}

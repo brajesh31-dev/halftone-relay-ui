@@ -1,0 +1,25 @@
+/* Halftone Relay UI | Copyright (c) 2026 Brajesh Kumar | MIT */
+:is(relay-toggle,relay-counter,relay-tabs,relay-peel,relay-copy,relay-split){--relay-ink:#1d191f;--relay-paper:#fbf3dc;--relay-red:#ed4a37;--relay-yellow:#f9db48;box-sizing:border-box;display:block;color:var(--relay-ink);font:inherit}
+:is(relay-toggle,relay-counter,relay-tabs,relay-copy) button{min-height:44px;box-sizing:border-box;border:2px solid var(--relay-ink);padding:.45rem .65rem;background:var(--relay-paper);color:var(--relay-ink);box-shadow:4px 4px var(--relay-ink);font:700 1rem/1.3 system-ui,sans-serif;cursor:pointer;transition:transform .16s,box-shadow .16s}
+:is(relay-toggle,relay-counter,relay-tabs,relay-copy) button:active{transform:translate(3px,3px);box-shadow:1px 1px var(--relay-ink)}
+:is(relay-toggle,relay-counter,relay-tabs,relay-peel,relay-copy,relay-split) :focus-visible{outline:3px solid #14469c;outline-offset:4px}
+relay-toggle button[aria-pressed=true],relay-tabs button[aria-selected=true]{background:var(--relay-yellow)}
+relay-toggle [data-indicator]{margin-inline-start:.5rem;border:1px solid;padding:.1rem .25rem}
+relay-counter,relay-copy{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.65rem}
+relay-counter output{text-align:center}
+relay-counter progress,relay-copy [data-copy-status]{grid-column:1/-1}
+relay-counter progress{width:100%;accent-color:var(--relay-red)}
+relay-counter [aria-disabled=true]{box-shadow:none;opacity:.7;cursor:default}
+relay-tabs [data-tablist]{display:flex;flex-wrap:wrap;gap:.5rem;margin-block-end:.65rem}
+relay-tabs [data-panel],relay-peel details{background:var(--relay-paper);border:2px solid var(--relay-ink);padding:.55rem}
+relay-tabs [data-panel]:not([hidden]),relay-peel details[open] p{animation:relay-bench .24s ease-out both}
+relay-peel summary{min-block-size:44px;cursor:pointer;font-weight:700}
+relay-copy{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+relay-copy input{box-sizing:border-box;width:100%;min-height:44px;font:inherit}
+relay-copy [data-copy-status]{min-height:1.5em}
+relay-split .swatch{height:38px;background:linear-gradient(90deg,var(--relay-red) var(--mix,50%),var(--relay-yellow) var(--mix,50%));border:2px solid var(--relay-ink)}
+relay-split label{display:grid;gap:.35rem}
+relay-split input{width:100%;min-height:24px;accent-color:#ad281a}
+@keyframes relay-bench{from{transform:translateY(5px);opacity:.5}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){:is(relay-toggle,relay-counter,relay-tabs,relay-peel,relay-copy,relay-split) *{animation:none!important;transition:none!important}}
+@media(forced-colors:active){relay-toggle button[aria-pressed=true],relay-tabs button[aria-selected=true]{border-style:double;border-width:4px}}
