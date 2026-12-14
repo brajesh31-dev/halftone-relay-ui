@@ -37,8 +37,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          prs=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '[.[][]] | length')
-          issues=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq '[.[][] | select(has("pull_request")|not)] | length')
+          prs=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" | jq '[.[][]] | length')
+          issues=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" | jq '[.[][] | select(has("pull_request")|not)] | length')
           if [[ "$prs" != 0 || "$issues" != 0 ]]; then
             printf 'Release blocked: %s open pull requests, %s open issues.\n' "$prs" "$issues" >&2
             exit 1
@@ -58,7 +58,7 @@ jobs:
           fi
           test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$tagged&status=success&per_page=30" --jq 'any(.workflow_runs[]; .name=="Publish verified version" and .conclusion=="success")')" = true
           git checkout --detach "$tagged"
-          [[ -n "$(node -p "require('./package.json').scripts['pack:components'] || ''")" ]]
+          if [[ -z "$(node -p "require('./package.json').scripts['pack:components'] || ''")" ]]; then echo "Stable tag predates component packages."; exit 0; fi
           npm run pack:components
       - name: Publish missing packages and prove each independent install
         env:
