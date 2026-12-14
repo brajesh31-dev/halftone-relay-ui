@@ -6,6 +6,8 @@ on:
     branches: [main]
 permissions:
   contents: write
+  issues: read
+  pull-requests: read
 concurrency:
   group: initial-github-release
   cancel-in-progress: false
@@ -15,11 +17,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - name: Identify an unpublished version
@@ -78,6 +80,12 @@ jobs:
               echo "Existing tag without release; refusing to modify it" >&2; exit 1
             fi
             test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$VERIFIED_SHA"
+            prs=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" | jq '[.[][]] | length')
+            issues=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" | jq '[.[][] | select(has("pull_request")|not)] | length')
+            if [[ "$prs" != 0 || "$issues" != 0 ]]; then
+              printf 'Release blocked: %s open pull requests, %s open issues.\n' "$prs" "$issues" >&2
+              exit 1
+            fi
             gh release create "v$RELEASE_VERSION" /tmp/dist/*.tgz /tmp/dist/*.zip /tmp/dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$VERIFIED_SHA" --title "v$RELEASE_VERSION" --notes "Verified Web Components, live GitHub Pages gallery, and MIT-licensed source and package artifacts. See CHANGELOG.md for this version's changes. The package download is separate from public npm registry publication."
           fi
           mkdir -p /tmp/verify-downloads
