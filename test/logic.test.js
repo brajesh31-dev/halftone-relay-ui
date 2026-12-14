@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { clamp, tabDestination } from '../src/logic.js';
+import { clamp, tabDestination } from '../shared/logic.js';
 test('clamps only out of bounds values', () => {
   assert.equal(clamp(-6, 0, 4), 0);
   assert.equal(clamp(6, 0, 4), 4);
