@@ -1,0 +1,27 @@
+# Halftone Relay UI
+
+> Six independent, browser-native web components inspired by an original two-ink print shop. MIT © 2026 Brajesh Kumar.
+
+Use the umbrella entry for all six controls, or use one folder or installed component package for a single control. The component markup uses native buttons, details, ranges, and inputs. No runtime dependency or React wrapper is required.
+
+## Start here
+
+- [README](README.md): quick start, umbrella usage, component index.
+- [Bare declarative example](declarative/index.html): all six controls using normal HTML.
+- [Component API](docs/components.md): light-DOM markup, attributes, keyboard behavior, and events.
+- [Distribution](docs/distribution.md): independent archives, offline validation, registry source-copy and compatibility notes.
+- [Custom Elements Manifest](custom-elements.json): tags, module paths, attributes, events and CSS properties.
+
+## Components
+- [Signal Toggle](signal-toggle/README.md): element `relay-toggle`, [independent demo](signal-toggle/index.html).
+- [Panel Counter](panel-counter/README.md): element `relay-counter`, [independent demo](panel-counter/index.html).
+- [Frame Tabs](frame-tabs/README.md): element `relay-tabs`, [independent demo](frame-tabs/index.html).
+- [Panel Peel](panel-peel/README.md): element `relay-peel`, [independent demo](panel-peel/index.html).
+- [Press Copy](press-copy/README.md): element `relay-copy`, [independent demo](press-copy/index.html).
+- [Ink Split](ink-split/README.md): element `relay-split`, [independent demo](ink-split/index.html).
+
+## Optional
+
+- [Full reference](llms-full.txt): compact markup, API and distribution examples.
+- [Accessibility](docs/accessibility.md): keyboard, manual-copy and reduced-motion paths.
+- [Support](SUPPORT.md): useful reproduction details.
