@@ -47,6 +47,8 @@ export function mountPlatePeel(host, details, signal) {
     plate.style.setProperty('--tip-y', tipY.toFixed(3) + '%');
     plate.style.setProperty('--curl', (fold * 15).toFixed(2) + 'px');
     plate.style.setProperty('--under-offset', ((1 - p) * 8).toFixed(2) + 'px');
+    const reveal = clamp((p - .52) / .39, 0, 1);
+    plate.style.setProperty('--ink-show', String(reveal * reveal));
     plate.style.setProperty('--cover-opacity', String(1 - clamp((p - .84) / .16, 0, 1)));
   }
 
