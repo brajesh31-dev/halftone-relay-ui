@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- Added original layered workshop art and distinct mechanical motion to every control: rolling ink transfer, geared numbering chase, perspective registration plates, textured reverse fold and delayed print reveal, confirmed label feed, and a grainy value-driven brayer.
+- Preserved native controls, public events and fallback behavior; added pressure, brayer, and progress regression checks.
+
 ## 1.1.0
 
 - Added direct corner manipulation to Panel Peel, including a two-ink fold, velocity-sensitive release, spring rollback, and keyboard/reduced-motion support.
