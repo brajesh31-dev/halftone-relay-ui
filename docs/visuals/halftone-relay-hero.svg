@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" role="img" aria-labelledby="title description">
+  <title id="title">Halftone Relay UI: motion with ink</title>
+  <desc id="description">Original two-ink comic-print illustration of a registration press, rounded roller and freshly printed proof on a cream paper grid.</desc>
+  <defs>
+    <pattern id="grain" width="13" height="11" patternUnits="userSpaceOnUse"><path d="M1 3h2m7 5h1m-5 2h2" stroke="#513231" stroke-opacity=".19"/></pattern>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.7" fill="#1e1821" opacity=".43"/></pattern>
+    <pattern id="brass" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M0 2h8" fill="none" stroke="#fdf1c3" stroke-width="2" opacity=".5"/></pattern>
+    <clipPath id="trim"><rect x="22" y="22" width="1076" height="376"/></clipPath>
+  </defs>
+  <path fill="#fbefd8" d="M0 0h1120v420H0z"/><path fill="url(#grain)" d="M0 0h1120v420H0z"/>
+  <g clip-path="url(#trim)">
+    <path d="M713-47 1159 4l-14 418-553 44z" fill="#f6c046"/>
+    <path d="M0 397h1120v14H0zM621 31l-57 375h-17L602 31z" fill="#ee4d39"/>
+    <path d="M997 0h104v420H931z" fill="url(#dots)"/><path d="M649 342h466v66H612z" fill="url(#dots)"/>
+    <text x="66" y="87" fill="#90372d" font-family="monospace" font-size="18" font-weight="700" letter-spacing="3">ORIGINAL TWO-INK COMPONENTS</text>
+    <text x="68" y="192" fill="#9d3027" font-family="system-ui,sans-serif" font-size="94" font-weight="900" letter-spacing="-5">Halftone</text>
+    <text x="64" y="187" fill="#231a25" font-family="system-ui,sans-serif" font-size="94" font-weight="900" letter-spacing="-5">Halftone</text>
+    <text x="65" y="277" fill="#231a25" font-family="system-ui,sans-serif" font-size="94" font-weight="900" letter-spacing="-5">Relay UI.</text>
+    <path d="M66 304h430v42H66z" fill="#25202a"/><text x="81" y="332" fill="#fff4d2" font-family="monospace" font-weight="700" font-size="19" letter-spacing="1.8">BROWSER-NATIVE  /  SIX CONTROLS</text>
+    <g transform="translate(674 87)" stroke="#271c2a" stroke-width="5" stroke-linejoin="round">
+      <path d="m14 230 297-8 55 17-293 30z" fill="#943340"/><path d="m12 209 296-20 58 49-293 23z" fill="#e65f48"/><path d="m32 211 278-14 41 33-276 23z" fill="#f7d176"/>
+      <path d="M46 209V74l51-40 185 35v139l-34 8V99L88 71v144z" fill="#423044"/><path d="M46 76v133l24 9V67z" fill="#a54458"/>
+      <path d="m90 71 42-55 111 21 39 32-36 30z" fill="#eaa249"/><path d="m90 71 42-55 111 21 39 32-36 30z" fill="url(#brass)"/>
+      <path d="M130 134l43-67 102-56 18 11-105 63-44 59z" fill="#9a394e"/><circle cx="290" cy="18" r="14" fill="#f0644b"/>
+      <path d="M112 136v38c0 11 80 24 92 10l5-36" fill="#a85053"/><ellipse cx="161" cy="139" rx="48" ry="19" transform="rotate(11 161 139)" fill="#e89e68"/>
+      <path d="m95 208 67-18 91 24-66 25z" fill="#fff1cc"/><path d="m140 210 20-7 44 10-20 8z" fill="#e84d36" stroke-width="2"/>
+      <path d="M323 6l12-18m-5 36 21 4m-21 43 17-8" fill="none" stroke="#8e3040" stroke-width="4"/>
+    </g>
+  </g>
+  <path d="M22 54V22h32m1012 0h32v32m0 312v32h-32M54 398H22v-32" fill="none" stroke="#29202b" stroke-width="3"/>
+  <text x="67" y="381" fill="#53303b" font-family="monospace" font-size="13" font-weight="700" letter-spacing="2">ILLUSTRATION AND CODE © 2026 BRAJESH KUMAR · MIT</text>
+</svg>
