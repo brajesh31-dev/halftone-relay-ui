@@ -1,0 +1,24 @@
+@import '../shared/printing.css';
+/* Halftone Relay UI | MIT | Copyright (c) 2026 Brajesh Kumar */
+relay-copy{--relay-ink:#1d191f;--relay-paper:#fbf3dc;--relay-red:#ed4a37;--relay-yellow:#f9db48;box-sizing:border-box;display:block;color:var(--relay-ink);font:inherit}
+relay-copy :focus-visible{outline:3px solid #14469c;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){relay-copy *{animation:none!important;transition:none!important}}
+relay-copy button{min-height:44px;box-sizing:border-box;border:2px solid var(--relay-ink);padding:.45rem .65rem;background:var(--relay-paper);color:var(--relay-ink);box-shadow:4px 4px var(--relay-ink);font:700 1rem/1.3 system-ui,sans-serif;cursor:pointer;transition:transform .16s,box-shadow .16s}
+relay-copy button:active{transform:translate(3px,3px);box-shadow:1px 1px var(--relay-ink)}
+relay-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.65rem}
+relay-copy input{box-sizing:border-box;width:100%;min-height:44px;font:inherit}
+relay-copy [data-copy-status]{grid-column:1/-1;min-height:1.5em}
+.relay-shop-copy .rs-floor{background:repeating-linear-gradient(0deg,#2b224218 0 1px,transparent 1px 5px),#edb87d}
+.rs-feed-roller{position:absolute;left:16%;right:16%;height:31px;top:15%;border:2px solid var(--rs-ink);border-radius:8px;z-index:2;box-shadow:0 4px #892d41;
+ background:repeating-linear-gradient(0deg,#2a233b66 0 2px,transparent 2px 7px),linear-gradient(90deg,#312941,#8c7777,#3e334c);
+ transform:translateY(calc(var(--press-force,0) * 4px));transition:transform .16s;}
+.rs-feed-roller::before,.rs-feed-roller::after{content:'';position:absolute;top:5px;width:10px;height:17px;border:1px solid var(--rs-ink);background:#f8cf7d;box-shadow:1px 0 #6f4039;}
+.rs-feed-roller::before{left:4px}.rs-feed-roller::after{right:4px}
+.rs-label{position:absolute;top:40%;left:24%;right:24%;min-width:0;background:#fff4d6;color:#2a1c31;border:1px solid;padding:.24rem .44rem;box-shadow:3px 4px #97475380;visibility:hidden}
+.relay-shop-copy[data-feed=success] .rs-label{visibility:visible}
+.relay-shop-copy[data-feed=manual] .rs-status-lamp{background:#9b475c}
+.rs-label-title,.rs-label-value{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs-label-title{font:800 .55rem/1.15 ui-monospace,monospace;letter-spacing:.075em}
+.rs-label-value{font:950 1rem/1.2 ui-monospace,monospace;color:#952c3e}
+.rs-bars{height:7px;background:repeating-linear-gradient(90deg,#3f2339 0 1px,transparent 1px 3px,#3f2339 3px 5px,transparent 5px 7px,#3f2339 7px 8px,transparent 8px 11px)}
+.relay-shop-copy[data-feed=success] .rs-status-lamp{background:var(--rs-red)}
