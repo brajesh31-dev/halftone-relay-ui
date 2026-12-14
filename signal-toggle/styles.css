@@ -1,0 +1,25 @@
+@import '../shared/printing.css';
+/* Halftone Relay UI | MIT | Copyright (c) 2026 Brajesh Kumar */
+relay-toggle{--relay-ink:#1d191f;--relay-paper:#fbf3dc;--relay-red:#ed4a37;--relay-yellow:#f9db48;box-sizing:border-box;display:block;color:var(--relay-ink);font:inherit}
+relay-toggle :focus-visible{outline:3px solid #14469c;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){relay-toggle *{animation:none!important;transition:none!important}}
+relay-toggle button{min-height:44px;box-sizing:border-box;border:2px solid var(--relay-ink);padding:.45rem .65rem;background:var(--relay-paper);color:var(--relay-ink);box-shadow:4px 4px var(--relay-ink);font:700 1rem/1.3 system-ui,sans-serif;cursor:pointer;transition:transform .16s,box-shadow .16s}
+relay-toggle button:active{transform:translate(3px,3px);box-shadow:1px 1px var(--relay-ink)}
+relay-toggle button[aria-pressed=true]{background:var(--relay-yellow)}
+relay-toggle [data-indicator]{margin-inline-start:.5rem;border:1px solid;padding:.1rem .25rem}
+@media(forced-colors:active){relay-toggle button[aria-pressed=true]{border-style:double;border-width:4px}}
+.rs-press-frame{position:absolute;left:12%;top:12%;width:48%;height:68%;border:4px solid var(--rs-ink);border-radius:12px 12px 3px 3px;background:linear-gradient(#413f53,#2b2538);box-shadow:6px 6px 0 #7e384f70}
+.rs-press-frame::before{content:'';position:absolute;inset:5% 10% 9%;background:repeating-linear-gradient(90deg,#fff2c912 0 2px,transparent 2px 7px);border:1px solid #fff2c945}
+.rs-drum{position:absolute;left:24%;width:31%;height:28px;top:53%;border:2px solid;border-radius:15px;background:
+  repeating-linear-gradient(0deg,#18182b99 0 2px,transparent 2px 6px),linear-gradient(#f5ecd1,#7d7287,#29243a);z-index:3;
+  transform:translateY(calc(var(--press-force,0) * 6px));transition:transform .13s,background-position .46s}
+.rs-drum-axle{position:absolute;right:1px;top:1px;width:22px;height:22px;border:2px solid;border-radius:50%;background:radial-gradient(#f2573f 0 20%,#fcdd9d 22% 42%,#645976 47%)}
+.rs-arm{position:absolute;width:41%;right:22%;top:39%;height:9px;border:2px solid;z-index:4;background:linear-gradient(#ffbc90,#ac4d48);border-radius:6px;transform-origin:12% 50%;transform:rotate(calc(-26deg + var(--press-force,0) * 23deg));transition:transform .23s cubic-bezier(.16,.87,.47,1.24)}
+.rs-knob{background:radial-gradient(circle at 33% 25%,#ffc376,var(--rs-red) 50%,#862738 82%);position:absolute;width:19px;height:19px;border:2px solid;border-radius:50%;right:-5px;top:-7px;box-shadow:2px 2px #4b2136}
+.rs-paper{position:absolute;right:14%;left:37%;bottom:13%;padding:.45rem .6rem .34rem;background:var(--rs-paper);border:2px solid;box-shadow:3px 3px #9c526b;text-align:right;font:950 clamp(1rem,4vw,1.48rem)/1 system-ui,sans-serif;
+  color:#40364a90;transform:translateX(-11%) rotate(-4deg);transition:transform .38s,color .3s .13s;text-shadow:2px 1px 0 #f0d65655;overflow:hidden;}
+.rs-sheen{position:absolute;inset:0;background:linear-gradient(94deg,transparent,#fffac5,transparent);opacity:0}
+.relay-shop-signal[data-on] .rs-arm{transform:rotate(calc(14deg + var(--press-force,0) * 8deg))}
+.relay-shop-signal[data-on] .rs-drum{transform:translateY(calc(7px + var(--press-force,0) * 3px));background-position:0 42px;}
+.relay-shop-signal[data-on] .rs-paper{transform:translateX(9%) rotate(-2deg);color:#a92530;text-shadow:2px 1px 0 #f8c349}
+.relay-shop-signal[data-on] .rs-status-lamp{background:var(--rs-red)}
