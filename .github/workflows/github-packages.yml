@@ -1,0 +1,105 @@
+name: Publish verified GitHub Package
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/github-packages.yml']
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Publish verified version']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: scoped-github-package
+  cancel-in-progress: false
+jobs:
+  distribute:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          scope: '@brajesh31-dev'
+      - name: Verify source release and prepare scoped tarball
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          [[ "$repo" == brajesh31-dev/* ]]
+          tag=$(gh release view --repo "$repo" --json tagName --jq .tagName)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          printf 'VERSION=%s\n' "${tag#v}" >> "$GITHUB_ENV"
+          printf 'SCOPED_NAME=%s\n' "@brajesh31-dev/${repo##*/}" >> "$GITHUB_ENV"
+          root=$(mktemp -d)
+          mkdir "$root/original" "$root/repack"
+          gh release download "$tag" --repo "$repo" --pattern '*.tgz' --pattern SHA256SUMS --dir "$root/original"
+          cd "$root/original"
+          shopt -s nullglob
+          files=(*.tgz)
+          test "${#files[@]}" = 1
+          archive="${files[0]}"
+          [[ "$archive" =~ ^[a-z0-9._-]+\.tgz$ ]]
+          awk -v name="$archive" '$2==name && length($1)==64 && $1 ~ /^[0-9a-f]+$/ {print}' SHA256SUMS > VERIFIEDSUM
+          test "$(wc -l < VERIFIEDSUM)" = 1
+          sha256sum -c VERIFIEDSUM
+          python3 - "$archive" "$root" <<'PY'
+          import pathlib, sys, tarfile
+          archive, root=sys.argv[1:]
+          with tarfile.open(archive) as tgz:
+              for member in tgz.getmembers():
+                  p=pathlib.PurePosixPath(member.name)
+                  assert p.parts and p.parts[0]=="package" and ".." not in p.parts
+                  assert member.isreg() or member.isdir()
+              tgz.extractall(root,filter="data")
+          PY
+          cd "$root/package"
+          node --input-type=module - "$tag" "$repo" <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const [, , tag, repo]=process.argv;
+          const p=JSON.parse(fs.readFileSync('package.json','utf8'));
+          assert.equal(p.version,tag.slice(1));
+          p.name='@brajesh31-dev/'+repo.split('/')[1];
+          delete p.private;
+          delete p.scripts;
+          p.repository={type:'git',url:'git+https://github.com/'+repo+'.git'};
+          p.publishConfig={registry:'https://npm.pkg.github.com'};
+          fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');
+          JS
+          npm pack --ignore-scripts --pack-destination "$root/repack"
+          scoped=("$root"/repack/*.tgz)
+          test "${#scoped[@]}" = 1
+          printf 'SCOPED_ARCHIVE=%s\n' "${scoped[0]}" >> "$GITHUB_ENV"
+      - name: Publish and verify install without overwriting a version
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          reg=https://npm.pkg.github.com
+          package="$SCOPED_NAME@$VERSION"
+          expected="sha512-$(openssl dgst -sha512 -binary "$SCOPED_ARCHIVE" | openssl base64 -A)"
+          if npm view "$package" dist.integrity --registry "$reg" >/tmp/registry-integrity 2>/tmp/registry-error; then
+            test "$(cat /tmp/registry-integrity)" = "$expected"
+          else
+            grep -q 'E404' /tmp/registry-error || { cat /tmp/registry-error >&2; exit 1; }
+            npm publish "$SCOPED_ARCHIVE" --ignore-scripts --registry "$reg"
+          fi
+          actual=''
+          for i in 1 2 3 4 5; do
+            actual=$(npm view "$package" dist.integrity --registry "$reg" 2>/dev/null || true)
+            if [ -n "$actual" ]; then break; fi
+            sleep 3
+          done
+          test "$actual" = "$expected"
+          mkdir "$RUNNER_TEMP/scoped-install"
+          cd "$RUNNER_TEMP/scoped-install"
+          npm init -y >/dev/null
+          npm install "$package" --registry "$reg" --ignore-scripts --no-audit >/dev/null
+          node --input-type=module -e 'const p=import.meta.resolve(process.argv[1]); if(!p.includes("/node_modules/"))process.exit(1)' "$SCOPED_NAME"
+          echo "Verified: $package"
