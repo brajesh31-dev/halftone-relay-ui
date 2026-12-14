@@ -8,3 +8,5 @@
 - Test minimum-width mobile layout, keyboard-only use, enlarged text, forced colors, and at least one screen reader before claiming conformance. This checklist is not an accessibility certification.
 
 - Panel Peel's optional drag grip is decorative and omitted from the accessibility tree. Its separate native summary opens and closes the same content by mouse, touch, or keyboard. Escape cancels a drag. Reduced motion keeps the final state but removes transient movement. Pointer cancellation or loss of capture restores the closed plate.
+
+- The optional workshop scenes are decorative; the labelled native controls remain the only interactive targets. Pointer or keyboard contact can compress a machine, but cancellations clear contact without committing an operation. The success label appears only after confirmed clipboard success; the native status covers manual copy. Reduced motion cancels in-progress decorative animation and leaves the final state, and forced colors hides nonessential art.
