@@ -1,0 +1,105 @@
+name: Publish independent component packages
+on:
+  workflow_run:
+    workflows: ['Publish verified version']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/component-packages.yml']
+permissions:
+  contents: read
+  actions: read
+  packages: write
+  issues: read
+  pull-requests: read
+concurrency:
+  group: standalone-component-packages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          scope: '@brajesh31-dev'
+      - name: Require a clear issue and pull request queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prs=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '[.[][]] | length')
+          issues=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq '[.[][] | select(has("pull_request")|not)] | length')
+          if [[ "$prs" != 0 || "$issues" != 0 ]]; then
+            printf 'Release blocked: %s open pull requests, %s open issues.\n' "$prs" "$issues" >&2
+            exit 1
+          fi
+      - name: Verify current stable release and build standalone packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha || '' }}
+        run: |
+          set -euo pipefail
+          latest=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          [[ "$latest" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tagged=$(git rev-parse "$latest^{commit}")
+          if [[ -n "$VERIFIED_SHA" && "$tagged" != "$VERIFIED_SHA" ]]; then
+            echo "No component publication: latest tag is not the verified commit."
+            exit 0
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$tagged&status=success&per_page=30" --jq 'any(.workflow_runs[]; .name=="Publish verified version" and .conclusion=="success")')" = true
+          git checkout --detach "$tagged"
+          [[ -n "$(node -p "require('./package.json').scripts['pack:components'] || ''")" ]]
+          npm run pack:components
+      - name: Publish missing packages and prove each independent install
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(component-dist/*.tgz)
+          if [[ "${#files[@]}" = 0 ]]; then echo 'No component archive to publish.'; exit 0; fi
+          registry=https://npm.pkg.github.com
+          count=0
+          for archive in "${files[@]}"; do
+            tar xOf "$archive" package/package.json > "$RUNNER_TEMP/item.json"
+            name=$(node -p 'require(process.argv[1]).name' "$RUNNER_TEMP/item.json")
+            version=$(node -p 'require(process.argv[1]).version' "$RUNNER_TEMP/item.json")
+            [[ "$name" =~ ^@brajesh31-dev/[a-z0-9][a-z0-9-]+$ ]]
+            [[ "$name" == "@brajesh31-dev/${GITHUB_REPOSITORY##*/}-"* ]]
+            [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            package="$name@$version"
+            checksum="sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
+            if npm view "$package" dist.integrity --registry "$registry" > "$RUNNER_TEMP/item-integrity" 2> "$RUNNER_TEMP/item-errors"; then
+              test "$(cat "$RUNNER_TEMP/item-integrity")" = "$checksum"
+            else
+              grep -q 'E404' "$RUNNER_TEMP/item-errors" || { cat "$RUNNER_TEMP/item-errors" >&2; exit 1; }
+              npm publish "$PWD/$archive" --ignore-scripts --registry "$registry"
+            fi
+            actual=''
+            for attempt in 1 2 3 4; do
+              actual=$(npm view "$package" dist.integrity --registry "$registry" 2>/dev/null || true)
+              if [[ -n "$actual" ]]; then break; fi
+              sleep 3
+            done
+            test "$actual" = "$checksum"
+            count=$((count+1))
+            mkdir "$RUNNER_TEMP/component-$count"
+            (
+              cd "$RUNNER_TEMP/component-$count"
+              npm init -y >/dev/null
+              npm install "$package" --registry "$registry" --ignore-scripts --no-audit >/dev/null
+              node --input-type=module -e 'if(!import.meta.resolve(process.argv[1]).includes("/node_modules/"))process.exit(1)' "$name"
+            )
+            echo "Verified $package"
+          done
+          echo "Verified $count independent GitHub Packages"
