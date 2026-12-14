@@ -1,0 +1,22 @@
+/* Halftone Relay UI | Copyright (c) 2026 Brajesh Kumar | MIT */
+.relay-shop{
+  --rs-ink:#211929;--rs-paper:#fff1cb;--rs-red:#f2573f;--rs-gold:#f7d458;
+  display:grid;grid-column:1/-1;text-align:left;position:relative;box-sizing:border-box;
+  width:100%;margin:0 0 .65rem;border:2px solid var(--rs-ink);background:#fff4db;
+  color:var(--rs-ink);box-shadow:3px 3px 0 var(--rs-ink);overflow:hidden;
+  isolation:isolate;user-select:none;pointer-events:none;
+}
+.rs-header,.rs-caption{font:800 .67rem/1.45 ui-monospace,monospace;letter-spacing:.07em;display:flex;gap:.35rem;padding:.28rem .55rem;align-items:center;justify-content:space-between;min-height:1.6rem}
+.rs-header{border-bottom:2px solid;}.rs-caption{background:var(--rs-ink);color:#fff5dd;}
+.rs-status-lamp{display:inline-block;width:.52rem;height:.52rem;border-radius:50%;border:1px solid;background:var(--rs-gold);box-shadow:0 0 0 2px #f2573f45}
+.rs-stage{min-height:110px;position:relative;isolation:isolate;overflow:hidden;}
+.rs-floor{position:absolute;inset:0;z-index:-1;background:
+  repeating-linear-gradient(0deg,#46405433 0 1px,transparent 1px 5px),
+  radial-gradient(ellipse at 50% 78%,#a3797455,transparent 66%),#f1ae8d}
+.rs-registration{position:absolute;inset:8px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.rs-registration i{width:9px;height:9px;border:solid #65384b;border-width:1px 0 0 1px}
+.rs-registration i:nth-child(2n){justify-self:end;transform:rotate(90deg)}
+.rs-registration i:nth-child(3){align-self:end;transform:rotate(-90deg)}
+.rs-registration i:nth-child(4){align-self:end;transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.relay-shop *,.relay-shop *::before,.relay-shop *::after{animation:none!important;transition:none!important}}
+@media(forced-colors:active){.relay-shop{display:none}}
